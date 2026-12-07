@@ -19,18 +19,16 @@ public class MyHashing {
 
   /** Creates a MyHashing whose seed starts at 0. */
   public MyHashing() {
-    // TODO: this constructor takes no arguments; leave the seed at its default.
+    this(0);
   }
-
   /**
    * Creates a MyHashing with the given starting seed.
    *
    * @param seed the initial seed value
    */
   public MyHashing(int seed) {
-    // TODO: store the parameter in this object's seed field.
+    this.seed = seed;
   }
-
   /**
    * Stores {@code value} as the new seed and returns the <em>previous</em> seed.
    *
@@ -38,10 +36,10 @@ public class MyHashing {
    * @return the seed value from before this call
    */
   public int hash(int value) {
-    // TODO
-    return 0;
+    int previous = seed;
+    seed = value;
+    return previous;
   }
-
   /**
    * Stores {@code value} as the new seed and returns the sum of the previous
    * seed and {@code value}, taken modulo {@link #MODULO}. (A char used in
@@ -51,10 +49,10 @@ public class MyHashing {
    * @return (previous seed + value) % MODULO
    */
   public int hash(char value) {
-    // TODO
-    return 0;
+    int previous = seed;
+    seed = value;
+    return (previous + value) % MODULO;
   }
-
   /**
    * Returns the sum of the numeric codes of the characters in {@code value}.
    * This is a static (class) method: it belongs to the class, not to any one
@@ -64,7 +62,9 @@ public class MyHashing {
    * @return the sum of the characters' numeric codes
    */
   public static int hash(String value) {
-    // TODO: String.toCharArray() may help.
-    return 0;
+    int sum = 0;
+    for (char c : value.toCharArray()) {
+      sum += c;
+    }
+    return sum;
   }
-}
